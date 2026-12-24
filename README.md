@@ -19,7 +19,7 @@ Yes, if one of these sounds like you:
 - You want your videos to look like *your* channel, not like a template.
 - You already have a voice recording or a clip, and want captions, titles and graphics on it.
 
-Look elsewhere if you want realistic scenes or a talking avatar made by AI, a finished video from one sentence with no say in it, or hours of footage cut down for you.
+Look elsewhere if you want realistic scenes or a talking avatar made by AI, or a finished video from one sentence with no say in it.
 
 ## Start
 
