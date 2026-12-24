@@ -1,0 +1,39 @@
+/* Design tokens: every color, font and size of this channel. Scenes use these variables and never write a raw color.
+   Changing a look starts here. The values below are neutral placeholders, to be replaced with the director's choices. */
+@font-face {
+  font-family: "Noto Sans JP";
+  src: url("fonts/NotoSansJP-VF.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: block;
+}
+
+:root {
+  /* color */
+  --bg: #f4f1ea;          /* page */
+  --bg-glow: #fffdf8;     /* soft light in one corner of the page */
+  --panel: #ffffff;       /* cards, caption box */
+  --ink: #1b1f2a;         /* main text */
+  --muted: #5b6270;       /* secondary text */
+  --line: #d9d4c8;        /* rules and borders */
+  --accent: #e4572e;      /* the one emphasis color */
+  --accent-2: #2e7d8c;    /* second speaker / second side of a comparison */
+  --on-dark: #ffffff;     /* text on ink or accent */
+  --shadow: rgba(27, 31, 42, .13);
+
+  /* type */
+  --font: "Noto Sans JP", sans-serif;
+  --size-hero: 132px;     /* a title, or the one statement of a scene */
+  --size-head: 76px;      /* a scene heading */
+  --size-body: 58px;      /* rows, labels */
+  --size-small: 40px;     /* the smallest text allowed on screen */
+  --size-caption: 50px;
+
+  /* space */
+  --pad-x: 150px;
+  --pad-y: 90px;
+  --gap: 34px;
+  --radius: 22px;
+  --backdrop: .9;         /* how much a graphic scene covers the footage behind it (0 to 1) */
+  --caption-zone: 310px;  /* height kept free at the bottom for captions */
+  --caption-height: 200px; /* fixed, so the box and the speaker tag do not jump between one-line and two-line captions */
+}

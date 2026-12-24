@@ -1,0 +1,13 @@
+# Keep line endings as LF on every OS.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.mp3 binary
+*.wav binary
+*.m4a binary
+*.mp4 binary
+*.png binary
+*.jpg binary
+*.webp binary
+*.ttf binary
+*.otf binary
+*.woff2 binary

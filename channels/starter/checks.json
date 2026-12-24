@@ -1,0 +1,8 @@
+{
+  "note": "Rules a machine checks on every build (tools/checks.mjs). A hit prints a NOTE; fix it before showing anything. The values are starting points from the shared baseline (knowledge/captions-and-sound.md; the B-numbers below), not this channel's own choices: change them as the director decides, and say why in FEEDBACK.md. \"caption\" is the longest caption, in words for spaced languages and characters for Japanese, Chinese, Korean and Thai: what fits two lines of the starter's caption box (B-012). \"captionRate\" is characters per second by language (B-010); add your language only after looking up a guide for it. \"captionSeconds\" is how long one caption may stay (B-011; Japanese guides allow a shorter minimum, 0.5). \"sfx\" limits repeated and crowded sound effects (B-021, a guess). Add one entry to \"terms\" whenever the director fixes a word (\"bad\" → \"good\", with the ledger number in \"ref\").",
+  "caption": { "word": 16, "char": 40 },
+  "captionRate": { "en": 17, "ja": 7 },
+  "captionSeconds": { "min": 0.83, "max": 7 },
+  "sfx": { "inARow": 2, "perScene": 2 },
+  "terms": []
+}

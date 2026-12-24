@@ -1,0 +1,20 @@
+{
+  "note": "The starter channel: a neutral look that every new channel is copied from (node tools/new-channel.mjs <name>). It is also what the demo episode uses. Do not grow a real show inside this folder.",
+  "title": "Starter",
+  "language": "en",
+  "format": "landscape",
+  "speakers": {
+    "A": {
+      "label": "Guide",
+      "color": "var(--accent)"
+    },
+    "B": {
+      "label": "Newcomer",
+      "color": "var(--accent-2)"
+    }
+  },
+  "voice": {
+    "provider": "none",
+    "note": "No voice: lines are timed from their length. Chosen with the director in onboarding stage 5 (docs/voice.md): \"supplied\" when they bring the sound, \"none\" for a silent film. \"system\" is the agent's stand-in for timing; a service adapter only if they ask for one. Per-speaker settings for those two go in \"speakers\": {\"A\": {…}}."
+  }
+}

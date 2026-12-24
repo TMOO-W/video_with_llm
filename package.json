@@ -1,0 +1,26 @@
+{
+  "name": "video-with-llm",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Make narrated explainer videos by directing a coding agent. Scripts in, HTML scenes rendered to video out.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "doctor": "node tools/doctor.mjs",
+    "build": "node tools/build.mjs",
+    "still": "node tools/still.mjs",
+    "render": "node tools/render.mjs",
+    "voice": "node tools/voice.mjs",
+    "listen": "node tools/listen.mjs",
+    "loudness": "node tools/loudness.mjs",
+    "export": "node tools/export.mjs",
+    "look": "node tools/look.mjs",
+    "review": "node tools/review.mjs"
+  },
+  "dependencies": {
+    "gsap": "3.14.2",
+    "hyperframes": "0.9.70"
+  }
+}

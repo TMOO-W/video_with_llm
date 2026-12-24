@@ -1,0 +1,73 @@
+[
+  {
+    "id": "title",
+    "use": "An opening or a chapter card.",
+    "params": {
+      "title": "the title (required)",
+      "kicker": "small line above it",
+      "sub": "small line below it"
+    },
+    "steps": 0
+  },
+  {
+    "id": "statement",
+    "use": "One sentence, large: the single claim a stretch of talk is making. Not a repeat of the caption.",
+    "params": {
+      "text": "the sentence; **word** marks the one emphasis",
+      "cue": "a spoken word to appear on (default: scene start)"
+    },
+    "steps": 0
+  },
+  {
+    "id": "points",
+    "use": "A heading and a short list, revealed one row at a time as each is spoken.",
+    "params": {
+      "heading": "optional",
+      "rows": "list of strings, or {\"text\", \"cue\"} to appear on a spoken word instead of a \">\" line"
+    },
+    "stepsFrom": "rows"
+  },
+  {
+    "id": "number",
+    "use": "One number that matters, counting up to its value.",
+    "params": {
+      "value": "the number (required)",
+      "from": "start of the count (default 0)",
+      "decimals": "default 0",
+      "unit": "text after the number",
+      "label": "line under it",
+      "cue": "a spoken word to start on"
+    },
+    "steps": 0
+  },
+  {
+    "id": "compare",
+    "use": "Two sides next to each other. Left appears on the first \">\" line, right on the second.",
+    "params": {
+      "heading": "optional",
+      "left": "{\"title\", \"rows\": [...]}",
+      "right": "{\"title\", \"rows\": [...]}"
+    },
+    "steps": 2
+  },
+  {
+    "id": "footage",
+    "use": "The director's own clip or picture, full frame, while the lines are spoken over it. Optionally one short text on it.",
+    "params": {
+      "file": "a file in the episode's media/ folder. Leave it out when the film follows footage (\"@set footage\") and you only want the text over it",
+      "from": "second of the clip to start at (default 0)",
+      "sound": "0 to 1: how much of the clip's own sound to keep (default 0, off)",
+      "fit": "\"cover\" fills the frame and crops (default), \"contain\" shows all of it",
+      "text": "a short text over the picture; **word** marks the one emphasis",
+      "cue": "a spoken word for the text to appear on",
+      "dim": "0 to 1: darken the picture (default 0.25 with text, 0 without)"
+    },
+    "steps": 0
+  },
+  {
+    "id": "plain",
+    "use": "Nothing but the captions: a stretch that needs no picture of its own. With \"@set footage\" this is the footage with captions and nothing else.",
+    "params": {},
+    "steps": 0
+  }
+]

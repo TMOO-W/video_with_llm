@@ -1,0 +1,40 @@
+# Secrets and per-machine installs
+.env
+node_modules/
+.venv/
+__pycache__/
+
+# Reference images the director drops in to describe a look. Read them, never commit them.
+inbox/
+
+# Built by the tools from script.md and the channel folder (rebuild instead of editing)
+episodes/*/index.html
+episodes/*/episode.json
+episodes/*/assets/
+episodes/*/.hyperframes/
+
+episodes/*/publish/
+
+# Stills, review clips and final renders (large; keep them on disk, not in git)
+episodes/*/stills/
+episodes/*/clips/
+episodes/*/renders/
+
+# The director's own video (large; pictures in media/ are kept). Back it up some other way.
+episodes/*/media/*.mp4
+episodes/*/media/*.mov
+episodes/*/media/*.m4v
+episodes/*/media/*.webm
+episodes/*/media/*.mkv
+episodes/*/media/*.avi
+
+# What speech recognition heard (made again by tools/listen.mjs)
+episodes/*/heard/
+
+# The voice of each line. Never deleted on disk; kept out of git because it is large, may be the director's own voice,
+# and a service's terms may not allow passing it on. Back it up some other way.
+episodes/*/voice/
+
+# Sound files usually may not be redistributed. Record where each came from in sound.json instead.
+channels/*/sfx/*
+channels/*/bgm/*

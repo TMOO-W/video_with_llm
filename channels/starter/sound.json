@@ -1,0 +1,20 @@
+{
+  "note": "Sound effects by name, and the music bed. Scenes ask for a name (c.sfx('open', time)); this file says which file plays and how loud. A name with no file is listed by the build and stays silent. Put effect files in sfx/ and music in bgm/ (not committed: most sound libraries forbid redistribution) and record where each came from and its terms in \"source\". \"volume\" is a plain multiplier (1 = as recorded); \"seconds\" cuts a long effect short. The music's 0.1 is one tenth of the file's own level, a starting point for keeping it well under the voice (knowledge/captions-and-sound.md, B-023): the director judges the balance by ear.",
+  "sfx": {
+    "open": {
+      "file": "",
+      "volume": 0.5,
+      "source": ""
+    },
+    "hit": {
+      "file": "",
+      "volume": 0.5,
+      "source": ""
+    }
+  },
+  "bgm": {
+    "file": "",
+    "volume": 0.1,
+    "source": ""
+  }
+}
