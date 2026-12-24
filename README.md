@@ -25,6 +25,10 @@ Early. Scenes, stills and video with sound work today. You bring the voice, as y
 
 Everything else in this repository is written for the agent. Start with [AGENTS.md](AGENTS.md) if you want to read along.
 
+## Taking part
+
+Problems, ideas and fixes are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Licence
 
 [MIT](LICENSE): use it, change it and pass it on, for paid work too. It puts no conditions on the videos you make.
