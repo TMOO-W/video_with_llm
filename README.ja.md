@@ -24,7 +24,7 @@
 Claude Code や Codex のように、パソコンの中で作業できる AI エージェントが必要です（デスクトップアプリで大丈夫です）。次の文を貼り付けてください。
 
 ```text
-https://github.com/TMOO-W/video_with_llm を、このパソコンの新しいフォルダに入れて。
+https://github.com/TMOO-W/video_with_llm を、このパソコンの、ずっと置いておける場所に入れて。
 中の AGENTS.md を読んで、始めよう。動画編集はした事がない。
 ```
 

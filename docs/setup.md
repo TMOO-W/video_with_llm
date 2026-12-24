@@ -14,6 +14,8 @@ Check these before anything else, and record the answers in `STATUS.md`.
 4. **Can you see images?** As soon as the first stills exist, try reading one. If you cannot, say so and rely on the director's eyes for every visual check.
 5. **How will the director see results?** Give the full path of each still or clip in the form their file manager understands. Under WSL that is the Windows form: `/mnt/c/Users/me/…` is `C:\Users\me\…`, and `explorer.exe .` run inside a folder opens it for them. If your app can open files or has a preview or browser pane, use it. Otherwise ask them to open the file themselves.
 
+6. **Is this folder in a good place?** It holds everything the director will make, so it must not be a temporary folder, and preferably not one that syncs to the cloud (OneDrive, iCloud, Dropbox: `node_modules` is thousands of small files). A folder of its own in their home folder is a good default. If it is in a bad place, move it before going on. Tell them where it is: next time they open that folder.
+
 ## What is needed
 
 | Thing | Why | Needed for |
@@ -23,7 +25,7 @@ Check these before anything else, and record the answers in `STATUS.md`.
 | FFmpeg | Turns the filmed frames into a video file | Rendering video (stills work without it) |
 | Docker | Alternative to FFmpeg; brings its own | Only if FFmpeg cannot be installed |
 
-The headless browser is downloaded by HyperFrames the first time a still is taken. That download and `npm ci` need network access; if your sandbox blocks the network, ask the director to allow it for these commands. Fetching these tools sends nothing of the director's anywhere, so it is not an "outside service" in the sense of `AGENTS.md` rule 3.
+The headless browser is downloaded by HyperFrames the first time a still is taken, and with Docker the first render builds an image of about 3 GB. Both land outside this folder: say so in one line before it happens. The browser download and `npm ci` need network access; if your sandbox blocks the network, ask the director to allow it for these commands. Fetching these tools sends nothing of the director's anywhere, so it is not an "outside service" in the sense of `AGENTS.md` rule 3.
 
 ## Windows
 

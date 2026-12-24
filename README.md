@@ -26,7 +26,7 @@ Look elsewhere if you want realistic scenes or a talking avatar made by AI, a fi
 You need a coding agent that can run commands on your computer, such as Claude Code or Codex (the desktop apps are fine). Paste this into it:
 
 ```text
-Get https://github.com/TMOO-W/video_with_llm and put it in a new folder on my computer.
+Get https://github.com/TMOO-W/video_with_llm and put it in a new folder on my computer, somewhere it can stay.
 Read its AGENTS.md, and let's start. I have never edited a video.
 ```
 
