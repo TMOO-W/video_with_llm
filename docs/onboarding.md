@@ -39,7 +39,7 @@ Goal: enough to make a first guess. Not a complete brief.
 
 Ask one at a time, with examples to pick from. Accept "not sure" and move on.
 
-1. What is the channel about? (If they have no idea yet, ask what they could talk about for an hour.)
+1. What do they want to make: text and graphics on video they already have, one single video, or a series or channel? And what is it about? (If they have no idea yet, ask what they could talk about for an hour.) Do not assume an explainer or YouTube. "Channel" below is only the folder that keeps their look and rules; a single video or a company's videos get one too.
 2. Who is watching, and where (phone, TV, at work)?
 3. How long is one video, and is it wide (YouTube) or tall (Shorts, TikTok, Reels)?
 4. Who speaks: one narrator, two people talking, or no voice at all (text and music)?

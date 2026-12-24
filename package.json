@@ -3,7 +3,7 @@
   "private": true,
   "license": "MIT",
   "type": "module",
-  "description": "Make narrated explainer videos by directing a coding agent. Scripts in, HTML scenes rendered to video out.",
+  "description": "Edit and make videos by directing a coding agent: captions, titles and motion graphics on your own footage, or a whole video drawn from a script.",
   "engines": {
     "node": ">=22"
   },

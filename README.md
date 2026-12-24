@@ -1,8 +1,8 @@
 # video with llm
 
-**Make explainer videos for YouTube by telling an AI agent what you want.**
+**Edit and make videos by telling an AI agent what you want.**
 
-No video editing. No AI-generated footage. And it remembers your corrections, so each video starts closer to what you like.
+Put captions, titles, graphics, narration and music on video you already shot, or have a whole video drawn from a script. No editing software. No AI-generated footage. And it remembers your corrections, so each video starts closer to what you like.
 
 English | [日本語](README.ja.md)
 
@@ -14,10 +14,12 @@ English | [日本語](README.ja.md)
 
 Yes, if one of these sounds like you:
 
-- You want a YouTube channel, but you cannot edit video and do not want to learn.
+- You want to make videos, but you cannot use editing software and do not want to learn.
+- You already have a clip or a voice recording, and want captions, titles and graphics on it.
 - You do not want the look of AI-generated footage. You want clean graphics, and text and numbers that come out exactly as written.
-- You want your videos to look like *your* channel, not like a template.
-- You already have a voice recording or a clip, and want captions, titles and graphics on it.
+- You want your videos to look like *yours*, not like a template.
+
+People can use it for titles and captions on their own footage, a product or shop introduction, a how-to built on a screen recording, a YouTube explainer, or a vertical short.
 
 Look elsewhere if you want realistic scenes or a talking avatar made by AI, or a finished video from one sentence with no say in it.
 
@@ -30,7 +32,7 @@ Get https://github.com/TMOO-W/video_with_llm and put it in a new folder on my co
 Read its AGENTS.md, and let's start. I have never edited a video.
 ```
 
-The agent takes it from there. It checks your computer, installs what is missing with your permission (two free programs, Node.js and FFmpeg), makes a short sample video on your machine, and then helps you shape your own channel, one question at a time. "I don't know yet" is a fine answer to any of them.
+The agent takes it from there. It checks your computer, installs what is missing with your permission (two free programs, Node.js and FFmpeg), makes a short sample video on your machine, and then helps you shape the video you want, one question at a time. "I don't know yet" is a fine answer to any of them.
 
 Next time, open that folder in the agent and say "let's continue".
 
@@ -42,9 +44,9 @@ Press **Code**, then **Download ZIP**, unpack it, open the folder in your agent 
 
 ## How a video gets made
 
-1. **You say what it is about.** Bring your own script, or work one out with the agent.
+1. **You say what it is about.** Bring your own script, or work one out with the agent. If you have footage or photos, hand them over too.
 2. **You see pictures first.** Stills take seconds to make. Pick the one you like, or say what bothers you.
-3. **You bring the voice.** A phone recording is enough: read the script in one go with a short pause after each line, and the kit cuts it up for you. A file exported from a voice tool works as well. The pictures are timed to it. A silent video with captions works too.
+3. **You bring the voice.** A phone recording is enough: read the script in one go with a short pause after each line, and the kit cuts it up for you. A file exported from a voice tool works as well, and so does the voice already in your footage. The pictures are timed to it. A silent video with captions works too.
 4. **You watch it and point.** Stop the video, mark the spot, write what you want. Plain words are enough.
 
    ![The review screen: a paused video with a box drawn around a number, and a note that says "The number is the star. Huge."](docs/media/review.webp)
@@ -79,7 +81,7 @@ The kit is free and open source, and needs no API key or subscription of its own
 
 ### Can I use my own footage or photos?
 
-Yes. Put them inside a scene, or lay captions, titles and graphics over a video you already shot.
+Yes. Lay captions, titles and graphics over a video you already shot, pick the parts you want and put them in a new order, or show them inside a drawn scene.
 
 ### Does it make Shorts?
 

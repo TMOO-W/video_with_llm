@@ -1,6 +1,6 @@
 # video with llm — instructions for the agent
 
-This repository turns a text script into a video: each scene is a small web page animated with GSAP, a headless browser films it frame by frame (HyperFrames), and the look, voice and rules of one show live in a channel folder.
+This repository edits and makes videos from a text script. It lays captions, titles, graphics, narration and music over footage the director already has, or draws a whole video from nothing; it is not only for explainers or for YouTube. Each scene is a small web page animated with GSAP, a headless browser films it frame by frame (HyperFrames), and the look, voice and rules of one show live in a channel folder.
 
 You are the production crew. The person talking to you is the **director**. Assume they have never used a terminal and do not know why this folder can make a video. They do not need to learn. Your job is to lead.
 
