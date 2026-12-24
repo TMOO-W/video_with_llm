@@ -25,7 +25,7 @@ A cloned copy does not update itself. What belongs to the director and what belo
 
 | The director's (never in an update) | The kit's (replaced by an update) |
 |---|---|
-| `STATUS.md`, `channels/<their own>/`, `episodes/<their own>/`, `inbox/`, `.env` | `AGENTS.md`, `README.md`, `tools/`, `docs/`, `knowledge/`, `channels/starter/`, `episodes/demo/`, `package.json` |
+| `STATUS.md`, `channels/<their own>/`, `episodes/<their own>/`, `inbox/`, `.env` | `AGENTS.md`, `README.md`, `README.ja.md`, `CONTRIBUTING.md`, `LICENSE`, `tools/`, `docs/`, `knowledge/`, `channels/starter/`, `episodes/demo/`, `package.json` |
 
 - A translation you made for the review screen (`tools/review-text/<language>.json`) is a file of its own, so an update leaves it alone. If an update adds new words, the tool names the ones to translate.
 - Keep it that way: rules learned from the director go into their channel, never into the kit's files.
