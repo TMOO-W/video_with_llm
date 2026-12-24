@@ -149,7 +149,7 @@ for (const s of parsed.scenes) {
     },
     // Draw an SVG line (give the path pathLength="1" and stroke-dasharray="1").
     draw(sel, at, dur = 0.6) {
-      tweens.push({ m: 'fromTo', s: q(sel), f: { strokeDashoffset: 1 }, v: { strokeDashoffset: 0, duration: dur, ease: 'power2.inOut' }, t: r3(at) });
+      tweens.push({ m: 'fromTo', s: q(sel), f: { strokeDashoffset: 1 }, v: { strokeDashoffset: 0, duration: dur, ease: 'power2.inOut', autoRound: false }, t: r3(at) });   // without autoRound: false GSAP rounds to 0 or 1 and the line jumps
     },
     count(sel, from, to, decimals, at, dur = 0.8) { tweens.push({ m: 'count', s: q(sel), from, to, dec: decimals, dur, t: r3(at) }); },
     // Show a clip or a picture from the episode's media/ folder, full frame, under this scene.
