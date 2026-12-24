@@ -28,9 +28,10 @@ The director watches in their own browser, stops where something bothers them, p
 
 After the fix is built and the corrected part is rendered (as a new version, `-v2`), answer each note:
 
-`node tools/review.mjs episodes/<ep> --answer <id> "what was done" --at <second of the film>`
+`node tools/review.mjs episodes/<ep> --answer <id> "what was done" --ledger F-<number> --at <second of the film>`
 
 - The answer is shown to the director under their note, on the new version, at the second you give. Write it in their language, in terms of what they will see: "The heading is a third larger", not the name of a file.
+- `--ledger` is the number of the entry you wrote for it in the channel's `FEEDBACK.md` (`docs/learning.md`). One entry may cover several notes. Without it the answer is still saved, and the tool prints a `NOTE:` until the number is given. The director never sees this.
 - Take the second from the new `episode.json`: after a change in the script, everything behind it has moved. `--at` finds the newest video that shows that second; `--in <file>` names one.
 - Answer without `--at` when there is nothing to see any more (something was removed).
 - Then `node tools/review.mjs episodes/<ep>` again. The director sees the new version with their earlier notes on it, and can tick a note open again or write a new one.

@@ -19,7 +19,7 @@ Use the strongest home that fits. Move decisions up as they prove stable.
 
 1. **Fix what was pointed at, and only that.** If you change anything else, say so.
 2. **Decide the scope.** This video only, or every video? If unclear, ask once: "Should this apply to future videos too?"
-3. **Write the ledger entry** (format below). Always, even for one-off fixes.
+3. **Write the ledger entry** (format below). Always, even for one-off fixes. `tools/review.mjs` prints a `NOTE:` when a note was answered without one, or when a new version is shown and the ledger has not changed since the last. It cannot see what was said in the chat, so do not wait for it.
 4. **If it applies to future videos, rewrite the rule** in the matching knowledge file. Replace the old rule; do not stack a second one next to it. If two rules disagree, the newer one stays and the older one is deleted.
 5. **If a machine can check it, add the check.** Word choices go into `checks.json` as one `terms` entry. Sizes, limits and speeds go into `checks.json` or `tokens.css`.
 6. **Tell the director in one line** what you wrote and where. This is how they learn that their words stick.

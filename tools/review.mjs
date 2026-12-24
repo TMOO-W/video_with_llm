@@ -3,7 +3,7 @@
 //
 //   node tools/review.mjs [episodes/<name>]                 open it (or switch the tab that is already open), and return
 //   node tools/review.mjs episodes/<name> --notes [--all]   print the notes that are still open (--all: every note)
-//   node tools/review.mjs episodes/<name> --answer <id> "what was done" [--at <second of the film>] [--in <video file>]
+//   node tools/review.mjs episodes/<name> --answer <id> "what was done" [--ledger F-<number>] [--at <second of the film>] [--in <video file>]
 //   node tools/review.mjs --stop
 //   --as-is: open it even if it has no words in the director's language (review.bat, for the director, does this)
 //
@@ -240,12 +240,35 @@ function printNotes(ep, everything) {
   console.log(`${docs.length ? '\n' : ''}${open} open note(s)${open ? '. What to do with them: docs/review.md' : ''}`);
 }
 
-function answer(ep, id, reply, at, into) {
+// The ledger of the channel this episode belongs to. null: the starter channel (nobody's show), or no ledger to be found.
+function ledgerOf(ep) {
+  let ch;
+  try { ch = fs.readFileSync(path.join(EPISODES, ep, 'script.md'), 'utf8').match(/^@channel\s+([\w-]+)/m)?.[1]; } catch { /* no script yet */ }
+  const file = ch && ch !== 'starter' ? path.join(ROOT, 'channels', ch, 'FEEDBACK.md') : '';
+  if (!file || !fs.existsSync(file)) return null;
+  const text = fs.readFileSync(file, 'utf8').replace(/<!--[\s\S]*?-->/g, '');
+  return { name: `channels/${ch}/FEEDBACK.md`, ids: [...text.matchAll(/^##\s+(F-\d+)/gm)].map((m) => m[1]), changed: fs.statSync(file).mtimeMs };
+}
+
+// Said to the agent only, when a new version is shown: direction that was carried out but never written down.
+function remind(ep) {
+  const L = ledgerOf(ep), dir = path.join(EPISODES, ep, 'review');
+  if (!L) return;
+  const missing = (fs.existsSync(dir) ? fs.readdirSync(dir) : []).filter((f) => f.endsWith('.json')).flatMap((f) => readJson(path.join(dir, f))?.notes ?? []).filter((n) => n.done && n.ledger === null).map((n) => n.id);
+  if (missing.length) return console.log(`NOTE: answered, but not in the ledger: ${missing.join(', ')}. Write the entries in ${L.name} (docs/learning.md; one entry may cover several notes), then for each: node tools/review.mjs episodes/${ep} --answer <id> --ledger F-<number>`);
+  const before = videosOf(ep).find((v) => v.old);
+  if (before && L.changed < before.made) console.log(`NOTE: this is a new version, and nothing was written in ${L.name} since the one before it. If the director asked for the change or approved something, in the chat too, write the entry before you finish your reply (docs/learning.md).`);
+}
+
+function answer(ep, id, reply, at, into, ledger) {
   const dir = path.join(EPISODES, ep, 'review');
   const doc = (fs.existsSync(dir) ? fs.readdirSync(dir) : []).filter((f) => f.endsWith('.json')).map((f) => readJson(path.join(dir, f))).find((d) => d?.notes?.some((n) => n.id === id));
   if (!doc) die(`no note ${id} in ${path.relative(ROOT, dir)}. List them: node tools/review.mjs episodes/${ep} --notes`);
   const note = doc.notes.find((n) => n.id === id);
   if (!reply && !note.reply) die('say what was done: --answer <id> "what was done"');
+  const L = ledgerOf(ep);
+  if (ledger !== undefined && L && !L.ids.includes(ledger)) die(`there is no entry "${ledger}" in ${L.name}. Write it first (docs/learning.md), then answer with its number, for example --ledger F-001.`);
+  const entry = ledger ?? (note.done ? note.ledger : L ? null : undefined);   // null: answered, and still missing from the ledger
   let place = null;
   if (at !== undefined) {
     if (!(at >= 0)) die('--at takes a second of the film, as in episode.json');
@@ -256,8 +279,9 @@ function answer(ep, id, reply, at, into) {
     if (!holds(v)) die(`${v.file} shows ${v.span[0]}s to ${v.span[1]}s of the film, not ${at}s.`);
     place = { video: v.file, t: Math.max(0, Math.round((at - (v.span?.[0] ?? 0)) * 100) / 100) };
   }
-  writeDoc(ep, doc.video, (notes) => notes.map((n) => (n.id !== id ? n : { ...n, done: true, reply: reply || n.reply, ...(place ? { fixed: [...(n.fixed ?? []).filter((x) => x.video !== place.video), place] } : {}) })));
-  console.log(`answered ${id}${place ? `; shown at ${clock(place.t)} of ${place.video}` : ''}. Is it a rule for later videos too? docs/learning.md`);
+  writeDoc(ep, doc.video, (notes) => notes.map((n) => (n.id !== id ? n : { ...n, done: true, reply: reply || n.reply, ledger: entry, ...(place ? { fixed: [...(n.fixed ?? []).filter((x) => x.video !== place.video), place] } : {}) })));
+  console.log(`answered ${id}${place ? `; shown at ${clock(place.t)} of ${place.video}` : ''}${entry ? ` (${entry})` : ''}. Is it a rule for later videos too? docs/learning.md`);
+  if (entry === null) console.log(`NOTE: this note is not in the ledger yet. Write the entry in ${L?.name ?? 'the channel\'s FEEDBACK.md'} (docs/learning.md), then: node tools/review.mjs episodes/${ep} --answer ${id} --ledger F-<number>`);
 }
 
 // ── command line ──
@@ -266,12 +290,12 @@ const flag = (k) => { const i = args.indexOf(k); return i >= 0 && Boolean(args.s
 const value = (k) => { const i = args.indexOf(k); return i >= 0 ? args.splice(i, 2)[1] ?? '' : undefined; };
 if (args[0] === '--serve') await serve(Number(args[1]));
 else if (flag('--stop')) { const { port } = await find(); if (port) await call(port, '/api/stop', 'POST'); console.log(port ? 'the review screen has stopped.' : 'the review screen was not running.'); } else {
-  const at = value('--at'), into = value('--in'), id = value('--answer'), notes = flag('--notes'), all = flag('--all'), quiet = flag('--no-browser'), asIs = flag('--as-is');
+  const at = value('--at'), into = value('--in'), id = value('--answer'), ledger = value('--ledger'), notes = flag('--notes'), all = flag('--all'), quiet = flag('--no-browser'), asIs = flag('--as-is');
   const epArg = args.shift(), ep = epArg && path.basename(path.resolve(epArg));
   if (args.some((a) => a.startsWith('--'))) die(`unknown option ${args.find((a) => a.startsWith('--'))}`);
   if (ep && !fs.existsSync(path.join(EPISODES, ep))) die(`no such episode: episodes/${ep}`);
   if ((notes || id !== undefined) && !ep) die('name the episode: node tools/review.mjs episodes/<name> --notes');
-  if (id !== undefined) answer(ep, id, args.join(' ').trim(), at === undefined ? undefined : Number(at), into);
+  if (id !== undefined) answer(ep, id, args.join(' ').trim(), at === undefined ? undefined : Number(at), into, ledger);
   else if (notes) printNotes(ep, all);
-  else { const missing = asIs ? null : checkWords(); if (missing) die(missing); await open(ep, !quiet); }
+  else { const missing = asIs ? null : checkWords(); if (missing) die(missing); await open(ep, !quiet); if (ep && !asIs) remind(ep); }
 }

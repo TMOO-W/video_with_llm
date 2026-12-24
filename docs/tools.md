@@ -15,7 +15,7 @@ Read when: you are about to run something. Run every command from the repository
 | `node tools/listen.mjs episodes/<ep> <file>` | Optional (`docs/optional.md`): writes down what is said in a video or recording, with times. `--again 30-35 --hints "…"` listens once more to a few seconds | Free |
 | `node tools/voice.mjs episodes/<ep> --make` | Makes lines with a voice the kit drives: the built-in stand-in, or a service adapter (`--only`, `--again`, `--approved`) | Free or paid, by the source |
 | `node tools/render.mjs episodes/<ep> --output clips/<file>.mp4 --start 20 --end 28` | Video of a span, with its sound. Without `--start/--end`, the whole film | Free, slow |
-| `node tools/review.mjs episodes/<ep>` | Opens the review screen in the director's browser. `--notes` prints what they wrote, `--answer <id> "…" --at <s>` answers a note (`docs/review.md`) | Free |
+| `node tools/review.mjs episodes/<ep>` | Opens the review screen in the director's browser. `--notes` prints what they wrote, `--answer <id> "…" --ledger F-<number> --at <s>` answers a note (`docs/review.md`) | Free |
 | `node tools/loudness.mjs <video>` | Measures loudness; with `--to <LUFS> --output <new file>` writes a copy at that loudness | Free |
 | `node tools/export.mjs episodes/<ep>` | Subtitle files, chapter list and a description draft → `episodes/<ep>/publish/` | Free |
 
